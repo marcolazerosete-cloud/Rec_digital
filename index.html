@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Segurança AmBev | Validação Digital</title>
+    <style>
+        :root {
+            --ambev-blue: #004b93;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --bg-page: #f4f6f9;
+            --text-dark: #1e293b;
+            --card-border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-page);
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        header {
+            background: var(--ambev-blue);
+            color: white;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand { font-family: 'Georgia', serif; font-weight: 900; font-size: 1.7rem; letter-spacing: 1px; }
+        .session-tag { font-size: 0.65rem; opacity: 0.9; text-align: right; line-height: 1.4; }
+
+        .main-content {
+            max-width: 500px;
+            margin: 25px auto;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.07);
+            width: 92%;
+        }
+
+        /* TOKEN DISPLAY SUAVE */
+        .token-display-container {
+            background: #1a222f;
+            padding: 28px 25px;
+            text-align: center;
+            border-bottom: 4px solid var(--ambev-blue);
+        }
+
+        #tokenLabel { color: #94a3b8; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 12px; font-weight: 700; }
+        .token-screen { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); padding: 18px; border-radius: 14px; backdrop-filter: blur(5px); }
+        #tokenValue { font-family: 'Consolas', monospace; font-size: 1.5rem; color: var(--success); text-shadow: 0 0 10px rgba(46, 204, 113, 0.3); font-weight: bold; }
+
+        .section-padding { padding: 30px 25px; }
+        .section-title { font-size: 0.75rem; font-weight: 800; color: var(--ambev-blue); text-transform: uppercase; margin-bottom: 25px; border-left: 4px solid var(--ambev-blue); padding-left: 12px; letter-spacing: 0.5px; }
+
+        /* TIMELINE */
+        .step { display: flex; gap: 18px; margin-bottom: 28px; opacity: 0.2; transition: 0.6s ease; }
+        .step.active { opacity: 1; }
+        .dot { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; flex-shrink: 0; }
+        .step.done .dot { background: var(--success); }
+        .step.pending .dot { background: var(--ambev-blue); animation: pulse 2.5s infinite; }
+
+        /* CARDS INFORMATIVOS */
+        .info-card { background: #f9fafb; border-radius: 16px; padding: 18px; margin-bottom: 20px; border: 1px solid var(--card-border); }
+        .info-card h5 { margin: 0 0 10px; font-size: 0.9rem; color: #111827; display: flex; align-items: center; gap: 10px; }
+        .info-card p { margin: 0; font-size: 0.8rem; color: #4b5563; line-height: 1.6; }
+
+        /* TABELA DE PROTOCOLO */
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+        .spec-table td { padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
+        .spec-label { color: #6b7280; font-weight: 500; }
+        .spec-value { text-align: right; font-weight: 700; color: var(--ambev-blue); font-family: monospace; }
+
+        /* ÁREA DE AÇÃO */
+        .download-area { padding: 10px 25px 40px; text-align: center; display: none; }
+        .btn-premium { background: linear-gradient(180deg, #005bb3 0%, #004b93 100%); color: white; text-decoration: none; display: block; padding: 20px; border-radius: 16px; font-weight: 800; font-size: 1rem; box-shadow: 0 8px 25px rgba(0,75,147,0.25); }
+
+        footer { padding: 40px 25px; text-align: center; font-size: 0.7rem; color: #94a3b8; background: #fff; border-top: 1px solid #f1f5f9; line-height: 1.8; }
+
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 75, 147, 0.4); } 70% { box-shadow: 0 0 0 12px rgba(0, 75, 147, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 75, 147, 0); } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">AMBEV</div>
+    <div class="session-tag">ID: AB-2026-X9<br>STATUS: EM CURSO</div>
+</header>
+
+<div class="main-content">
+    <div class="token-display-container">
+        <span id="tokenLabel">Sincronização de Ativos Digitais</span>
+        <div class="token-screen">
+            <div id="tokenValue">••••••••</div>
+        </div>
+    </div>
+
+    <div class="section-padding">
+        <div class="section-title">Fluxo de Validação</div>
+        
+        <div class="step" id="s1">
+            <div class="dot" id="d1">1</div>
+            <div class="text">
+                <h4 style="margin:0;">Digital Compliance</h4>
+                <p>Verificação de ativos e segurança AmBev concluída.</p>
+            </div>
+        </div>
+
+        <div class="step" id="s2">
+            <div class="dot" id="d2">2</div>
+            <div class="text">
+                <h4 style="margin:0;">Certificação de Segurança</h4>
+                <p>Túnel de criptografia AES-256 estabelecido com sucesso.</p>
+            </div>
+        </div>
+
+        <div class="step" id="s3">
+            <div class="dot" id="d3">3</div>
+            <div class="text">
+                <h4 style="margin:0;">Reconhecimento Digital</h4>
+                <p>Aguardando validação final via terminal móvel autorizado.</p>
+            </div>
+        </div>
+
+        <div class="section-title">Sobre este Processo</div>
+        
+        <div class="info-card">
+            <h5>🛡️ Segurança Corporativa</h5>
+            <p>O Portal de Segurança AmBev utiliza protocolos avançados para garantir que todos os dispositivos conectados estejam em conformidade com as diretrizes de proteção de dados de 2026.</p>
+        </div>
+
+        <div class="info-card">
+            <h5>📄 Validação de APK Oficial</h5>
+            <p>Para garantir a autenticidade do seu acesso, é necessária a instalação do pacote <strong>oficial-ambev.apk</strong>. Este arquivo contém as chaves de segurança necessárias para o reconhecimento digital completo.</p>
+        </div>
+
+        <div class="info-card">
+            <h5>⚠️ Aviso de Privacidade</h5>
+            <p>Todas as tentativas de acesso são monitoradas e registradas. Certifique-se de estar em uma rede segura antes de iniciar o download dos ativos oficiais.</p>
+        </div>
+
+        <div class="section-title">Informações do Protocolo</div>
+        <table class="spec-table">
+            <tr><td class="spec-label">Reconhecimento Digital</td><td class="spec-value" style="color:var(--warning)">PENDENTE</td></tr>
+            <tr><td class="spec-label">Tipo de Ativação</td><td class="spec-value">Digital Compliance 2.0</td></tr>
+            <tr><td class="spec-label">Dispositivo</td><td class="spec-value">Smartphone / Android</td></tr>
+            <tr><td class="spec-label">Criptografia de Sessão</td><td class="spec-value">ATIVO (256-BIT)</td></tr>
+        </table>
+    </div>
+
+    <div class="download-area" id="finalAction">
+        <a href="https://drive.google.com/uc?export=download&id=1TYFPyHLS1BN1DPI3T59TE8KLpMIhMbDj" class="btn-premium">INSTALAR APLICATIVO OFICIAL AMBEV</a>
+    </div>
+
+    <footer>
+        <p><strong>ACESSO RESTRITO - USO INTERNO AMBEV BRASIL</strong></p>
+        <p>A transmissão destes dados é protegida por protocolos de segurança de ponta a ponta. O download é necessário para a validação do terminal.</p>
+        <p>© 2026 AmBev Brasil - Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+<script>
+    function generateToken() {
+        const chars = 'ABCDEF1234567890';
+        let t = 'AMB-';
+        for(let i=0; i<8; i++) t += chars.charAt(Math.floor(Math.random() * chars.length));
+        return t;
+    }
+
+    setTimeout(() => { 
+        document.getElementById('s1').classList.add('active', 'done'); 
+        document.getElementById('d1').innerHTML = '✓';
+    }, 1200);
+
+    setTimeout(() => { 
+        document.getElementById('s2').classList.add('active', 'done'); 
+        document.getElementById('d2').innerHTML = '✓';
+    }, 2500);
+
+    setTimeout(() => { 
+        document.getElementById('s3').classList.add('active', 'pending'); 
+        document.getElementById('tokenLabel').innerText = 'TOKEN DE SEGURANÇA ATIVO:';
+        document.getElementById('tokenValue').innerText = generateToken();
+        document.getElementById('finalAction').style.display = 'block';
+    }, 4000);
+</script>
+
+</body>
+</html>
